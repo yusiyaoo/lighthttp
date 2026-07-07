@@ -1,0 +1,29 @@
+===============================================
+  LightHTTP Server - Sample Text File
+===============================================
+
+This is a plain text file served by the LightHTTP server.
+It demonstrates the server's ability to serve files
+with different MIME types correctly.
+
+HTTP Headers for this file:
+  Content-Type: text/plain; charset=utf-8
+  Server: LightHTTP/1.0
+
+Features of LightHTTP:
+  1. Multi-threaded architecture with thread pool
+  2. HTTP/1.1 protocol support
+  3. Static file serving
+  4. Directory listing
+  5. CGI script execution
+  6. Configurable server parameters
+  7. Comprehensive logging system
+  8. Security features (path sanitization)
+
+This project is developed for the Linux Programming course.
+Language: C (gcc compiler)
+Platform: GNU/Linux
+
+===============================================
+              End of File
+===============================================

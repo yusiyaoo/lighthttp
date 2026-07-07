@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面 - LightHTTP</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+        h1 { color: #2c3e50; margin-bottom: 8px; }
+        .badge {
+            display: inline-block;
+            background: #2ecc71;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+        }
+        h2 { color: #34495e; margin: 24px 0 12px; border-bottom: 2px solid #eee; padding-bottom: 8px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+        th { background: #3498db; color: white; padding: 10px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #eee; }
+        tr:hover td { background: #f8f9fa; }
+        .test-form { margin: 16px 0; }
+        .test-form input[type="text"] {
+            padding: 10px; border: 2px solid #ddd; border-radius: 6px;
+            width: 60%; font-size: 1em;
+        }
+        .test-form button {
+            padding: 10px 24px; background: #3498db; color: white;
+            border: none; border-radius: 6px; cursor: pointer; font-size: 1em;
+        }
+        .test-form button:hover { background: #2980b9; }
+        pre {
+            background: #2c3e50; color: #ecf0f1; padding: 16px;
+            border-radius: 8px; overflow-x: auto; margin: 12px 0;
+            font-size: 0.9em;
+        }
+        a { color: #3498db; }
+        .back { margin-top: 24px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 LightHTTP 功能测试 <span class="badge">Running</span></h1>
+        <p>本页面用于测试HTTP服务器的各项功能</p>
+
+        <h2>1. 请求信息</h2>
+        <table>
+            <tr><th>属性</th><th>值</th></tr>
+            <tr><td>请求方法</td><td id="method">GET</td></tr>
+            <tr><td>请求路径</td><td id="path">/test.html</td></tr>
+            <tr><td>User-Agent</td><td id="ua">-</td></tr>
+            <tr><td>服务器时间</td><td id="time">-</td></tr>
+        </table>
+        <script>
+            document.getElementById('ua').textContent = navigator.userAgent;
+            document.getElementById('time').textContent = new Date().toLocaleString();
+        </script>
+
+        <h2>2. GET 表单测试</h2>
+        <form class="test-form" action="/cgi-bin/test.cgi" method="get">
+            <input type="text" name="name" placeholder="请输入你的名字">
+            <button type="submit">提交测试</button>
+        </form>
+
+        <h2>3. MIME类型测试</h2>
+        <table>
+            <tr><th>文件类型</th><th>测试链接</th></tr>
+            <tr><td>HTML</td><td><a href="/">index.html</a> ✅</td></tr>
+            <tr><td>CSS</td><td><a href="/style.css">style.css</a></td></tr>
+            <tr><td>JavaScript</td><td><a href="/script.js">script.js</a></td></tr>
+            <tr><td>纯文本</td><td><a href="/sample.txt">sample.txt</a></td></tr>
+        </table>
+
+        <h2>4. HTTP状态码测试</h2>
+        <table>
+            <tr><th>状态码</th><th>测试链接</th></tr>
+            <tr><td>200 OK</td><td><a href="/">/index.html</a></td></tr>
+            <tr><td>404 Not Found</td><td><a href="/nonexistent.html">/nonexistent.html</a></td></tr>
+            <tr><td>403 Forbidden</td><td>访问无权限文件</td></tr>
+        </table>
+
+        <h2>5. 服务器信息</h2>
+        <pre>
+Server: LightHTTP/1.0
+Protocol: HTTP/1.1
+Architecture: Multi-threaded (Thread Pool)
+Language: C (gcc)
+Platform: GNU/Linux
+        </pre>
+
+        <div class="back">
+            <a href="/">← 返回首页</a>
+        </div>
+    </div>
+</body>
+</html>

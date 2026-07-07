@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LightHTTP - 高性能HTTP服务器</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 48px;
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+        }
+        .logo {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1em;
+            margin-bottom: 32px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0;
+            text-align: left;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .feature-card h3 { font-size: 0.95em; color: #2c3e50; margin-bottom: 4px; }
+        .feature-card p { font-size: 0.85em; color: #666; }
+        .status {
+            display: inline-block;
+            width: 10px; height: 10px;
+            background: #2ecc71; border-radius: 50%;
+            margin-right: 6px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #999;
+            font-size: 0.85em;
+        }
+        .links {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .links a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        .links a:hover { background: #5a6fd6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🌐</div>
+        <h1>LightHTTP</h1>
+        <p class="subtitle">
+            <span class="status"></span> 高性能多线程HTTP服务器运行中
+        </p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🚀 多线程架构</h3>
+                <p>基于线程池的并发处理，高效利用多核CPU</p>
+            </div>
+            <div class="feature-card">
+                <h3>📁 静态文件服务</h3>
+                <p>支持30+种MIME类型自动识别</p>
+            </div>
+            <div class="feature-card">
+                <h3>📂 目录浏览</h3>
+                <p>自动生成美观的目录列表页面</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔧 CGI支持</h3>
+                <p>支持C语言编译的CGI二进制程序</p>
+            </div>
+            <div class="feature-card">
+                <h3>📝 完善日志</h3>
+                <p>分级日志系统，便于调试监控</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔒 安全防护</h3>
+                <p>防目录遍历攻击，路径安全解析</p>
+            </div>
+        </div>
+
+        <div class="links">
+            <a href="/test.html">📄 测试页面</a>
+            <a href="/cgi-bin/test.cgi">🔧 CGI脚本</a>
+            <a href="/docs/">📂 目录浏览</a>
+        </div>
+
+        <div class="footer">
+            <p>LightHTTP v1.0.0 — Linux程序设计课程大作业</p>
+            <p>纯C语言开发 | 线程池/HTTP协议/CGI | GNU/Linux</p>
+        </div>
+    </div>
+</body>
+</html>

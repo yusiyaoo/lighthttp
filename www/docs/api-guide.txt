@@ -1,0 +1,67 @@
+LightHTTP Server - API & Configuration Guide
+=============================================
+
+Server Configuration File Format:
+---------------------------------
+The configuration file uses a simple key=value format.
+Lines starting with '#' are comments.
+
+Example configuration (conf/server.conf):
+
+  # Network settings
+  host = 0.0.0.0
+  port = 8080
+  backlog = 128
+
+  # Thread pool
+  thread_count = 8
+  max_connections = 1024
+
+  # File serving
+  root_dir = ./www
+  index_file = index.html
+
+  # Timeouts (seconds)
+  keep_alive_timeout = 5
+  request_timeout = 30
+
+  # Logging
+  log_file = ./logs/server.log
+  log_level = 1
+
+  # Features (0=disable, 1=enable)
+  enable_dir_listing = 1
+  enable_cgi = 1
+  enable_keep_alive = 1
+
+  # Limits
+  max_request_size = 8388608
+
+Command-Line Options:
+--------------------
+  -h, --help        Display help message
+  -v, --version     Display version information
+  -p, --port PORT   Listen on specified port
+  -r, --root DIR    Set document root directory
+  -t, --threads N   Set number of worker threads
+  -d, --daemon      Run as daemon (background)
+
+Build Instructions:
+------------------
+  make              Build the server
+  make clean        Clean build artifacts
+  make rebuild      Clean and rebuild
+  make debug        Build with debug symbols
+  make run          Build and run
+
+CGI Support:
+-----------
+  Supported extensions: .py, .sh, .pl, .cgi
+  Interpreters auto-detected: python3, bash, perl
+  Standard CGI environment variables are set.
+
+MIME Types:
+----------
+  30+ built-in MIME types supported, including:
+  HTML, CSS, JavaScript, JSON, XML, images, audio, video,
+  archives, and more.
