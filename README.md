@@ -193,8 +193,8 @@ make test
 # 手动测试（用curl）
 curl -v http://localhost:8080/
 curl http://localhost:8080/test.html
-curl http://localhost:8080/cgi-bin/test.py?name=Linux
-curl http://localhost:8080/cgi-bin/info.sh
+curl http://localhost:8080/cgi-bin/test.cgi?name=Linux
+curl http://localhost:8080/cgi-bin/info.cgi
 ```
 
 ### 3.5 配置文件
@@ -244,7 +244,7 @@ $ curl http://localhost:8080/docs/
 
 #### CGI动态页面
 ```
-$ curl "http://localhost:8080/cgi-bin/test.py?name=Linux"
+$ curl "http://localhost:8080/cgi-bin/test.cgi?name=Linux"
 Content-Type: text/html; charset=utf-8
 ...
 👋 你好，Linux！欢迎来到CGI动态页面。
